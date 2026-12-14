@@ -1,0 +1,355 @@
+[hidden] {
+  display: none !important;
+}
+
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: calc(var(--nt-space) * 1.5) var(--nt-space) calc(var(--nt-space) * 3);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--nt-space) * 1.75);
+  color: var(--nt-text);
+}
+
+#tab {
+  align-self: flex-start;
+}
+
+#write-pane {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--nt-space) * 1.75);
+}
+
+body.wide #write-pane {
+  grid-template-columns: 292px minmax(0, 1fr);
+  gap: calc(var(--nt-space) * 2.5);
+  align-items: start;
+}
+
+/* Calendar */
+
+.monthhead {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+#month {
+  flex: 1;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--nt-text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+}
+
+#month:focus-visible {
+  outline: 2px solid var(--nt-primary);
+  outline-offset: 2px;
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin: 10px 0 6px;
+  color: var(--nt-text-variant);
+  font-size: 12px;
+  text-align: center;
+}
+
+#grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+#grid .blank {
+  min-height: 44px;
+}
+
+#grid button {
+  position: relative;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nt-radius-small);
+  background: transparent;
+  color: var(--nt-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+#grid button:hover {
+  background: var(--nt-press);
+}
+
+#grid button:focus-visible {
+  outline: 2px solid var(--nt-primary);
+  outline-offset: 2px;
+}
+
+#grid button.today {
+  box-shadow: inset 0 0 0 1px var(--nt-primary);
+}
+
+#grid button.selected {
+  background: var(--nt-primary);
+  color: var(--nt-on-primary);
+  box-shadow: none;
+}
+
+#grid button.on::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--nt-primary);
+}
+
+#grid button.selected.on::after {
+  background: var(--nt-on-primary);
+}
+
+#stat {
+  margin-top: 10px;
+  color: var(--nt-text-variant);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editor */
+
+#editor {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--nt-space) * 1.25);
+  min-width: 0;
+  max-width: 680px;
+}
+
+.dayhead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: calc(var(--nt-space) * 1.25);
+  border-bottom: 1px solid var(--nt-outline-variant);
+}
+
+.dateblock {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+#daynum {
+  font-size: 46px;
+  font-weight: 600;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.dateblock .meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+#daymonth {
+  color: var(--nt-text-variant);
+  font-size: 13px;
+}
+
+#dayweek {
+  color: var(--nt-text-variant);
+  font-size: 13px;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+#text,
+#preview {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44vh;
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--nt-text);
+  font-family: inherit;
+  font-size: var(--nt-font-size);
+  line-height: var(--nt-line-height);
+}
+
+#text {
+  resize: vertical;
+}
+
+#text:focus-visible {
+  outline: 2px solid var(--nt-primary);
+  outline-offset: 4px;
+  border-radius: var(--nt-radius-small);
+}
+
+#preview .hint {
+  color: var(--nt-text-variant);
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  min-height: 16px;
+  padding-top: calc(var(--nt-space) * 0.75);
+  border-top: 1px solid var(--nt-outline-variant);
+  color: var(--nt-text-variant);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Entries */
+
+#list-pane {
+  width: 100%;
+  max-width: 760px;
+}
+
+.listhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--nt-outline-variant);
+}
+
+.listactions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.listactions .summary {
+  margin-right: 4px;
+  color: var(--nt-text-variant);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+#listtitle {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#list {
+  display: flex;
+  flex-direction: column;
+}
+
+.month {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: calc(var(--nt-space) * 1.75);
+  color: var(--nt-text-variant);
+  font-size: 13px;
+}
+
+.month::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--nt-outline-variant);
+}
+
+.entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--nt-outline-variant);
+  cursor: pointer;
+}
+
+.entry:hover {
+  background: var(--nt-press);
+}
+
+.entry:focus-visible {
+  outline: 2px solid var(--nt-primary);
+  outline-offset: -2px;
+  border-radius: var(--nt-radius-small);
+}
+
+.entry.selecting {
+  grid-template-columns: 28px 64px minmax(0, 1fr);
+  padding-left: 4px;
+}
+
+.entry .check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border: 1px solid var(--nt-outline);
+  border-radius: 6px;
+  color: var(--nt-on-primary);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.entry.picked {
+  background: var(--nt-press);
+}
+
+.entry.picked .check {
+  border-color: var(--nt-primary);
+  background: var(--nt-primary);
+}
+
+.entry-date {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.daynum {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.entry-sub {
+  color: var(--nt-text-variant);
+  font-size: 11px;
+}
+
+.entry-body {
+  min-width: 0;
+}
+
+#morewrap {
+  margin-top: calc(var(--nt-space) * 1.5);
+  text-align: center;
+}

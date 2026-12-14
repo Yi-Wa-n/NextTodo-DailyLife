@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>mock</title>
+    <style>
+      :root {
+        --nt-space: 16px;
+        --nt-radius: 12px;
+        --nt-radius-small: 8px;
+        --nt-font: system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        --nt-font-size: 15px;
+        --nt-line-height: 1.65;
+        --nt-text: #1c1b1f;
+        --nt-text-variant: #5f5b66;
+        --nt-outline: #8a8690;
+        --nt-outline-variant: #e2dee8;
+        --nt-primary: #2f5bd3;
+        --nt-on-primary: #ffffff;
+        --nt-press: #eceaf1;
+        --nt-surface: #fdfcff;
+        --nt-surface-container: #f3f0f7;
+        --nt-group: #f6f3fa;
+      }
+      body {
+        margin: 0;
+        background: var(--nt-surface);
+        font-family: var(--nt-font);
+      }
+      nt-button {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 12px;
+        border-radius: 999px;
+        color: var(--nt-primary);
+        font-size: 14px;
+        cursor: pointer;
+      }
+      nt-segmented {
+        display: inline-flex;
+        gap: 2px;
+        padding: 3px;
+        border: 1px solid var(--nt-outline-variant);
+        border-radius: 999px;
+      }
+      nt-segmented option {
+        padding: 5px 16px;
+        border-radius: 999px;
+        font-size: 13px;
+      }
+      nt-segmented[value="write"] option[value="write"],
+      nt-segmented[value="entries"] option[value="entries"],
+      nt-segmented[value="preview"] option[value="preview"] {
+        background: var(--nt-primary);
+        color: var(--nt-on-primary);
+      }
+      nt-markdown {
+        display: block;
+        white-space: pre-wrap;
+      }
+      nt-markdown::before {
+        content: attr(text);
+      }
+      nt-icon {
+        display: none;
+      }
+      nt-empty {
+        display: block;
+        padding: 48px 0;
+        text-align: center;
+        color: var(--nt-text-variant);
+      }
+      nt-empty [slot="sub"] {
+        display: block;
+        margin-top: 6px;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <script src="./dev/mock.js"></script>
+    <script>
+      fetch("./index.html")
+        .then((r) => r.text())
+        .then((source) => {
+          const doc = new DOMParser().parseFromString(source, "text/html");
+          document.body.replaceChildren(...doc.body.childNodes);
+          const module = document.createElement("script");
+          module.type = "module";
+          module.src = "./src/main.ts";
+          document.body.append(module);
+        });
+    </script>
+  </body>
+</html>

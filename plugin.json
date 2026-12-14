@@ -1,0 +1,11 @@
+{
+  "name": { "zh": "工作日记", "en": "Work Diary" },
+  "description": { "zh": "每天记录工作内容，按月历回看，多台设备自动同步", "en": "Write down each day's work, browse it on a month calendar, synced across your devices" },
+  "author": { "name": "yiwan" },
+  "version": "1.0.4",
+  "api": "1.0",
+  "categories": ["tool", "habit"],
+  "icon": "icon.svg",
+  "screens": ["phone", "computer"],
+  "pages": [{ "id": "diary", "title": { "zh": "工作日记", "en": "Work Diary" }, "icon": "icon.svg", "file": "index.html" }]
+}
